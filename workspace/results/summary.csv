@@ -1,0 +1,6 @@
+experiment,change,num_envs,trained_iters,mean_reward_inference,delta_reward_pct,success_rate,delta_sr_pp,elapsed_min,checkpoint
+baseline,без изменений (дефолтные настройки),4096,1000,1315.36,0.0,0.90,0.0,42.0,/workspace/runs/baseline/model_1000.pt
+scale_num_envs_2048,num_envs: 4096 → 2048 (масштаб обучения),2048,1000,700.90,-46.7,0.00,-90.0,24.5,/workspace/runs/scale_num_envs_2048/model_1000.pt
+box_target_strong,reward_config.scales.box_target: 8.0 → 40.0 (×5),4096,1000,1505.37,14.4,1.00,10.0,39.0,/workspace/runs/box_target_strong/model_1000.pt
+qpos_strong,reward_config.scales.robot_target_qpos: 0.3 → 30.0 (×100),4096,1000,106.96,-91.9,0.00,-90.0,32.5,/workspace/runs/qpos_strong/model_1000.pt
+own_gripper_box_strong,"reward_config.scales.gripper_box: 4.0 → 40.0 (×10), свой эксперимент",4096,1000,688.25,-47.7,0.00,-90.0,39.0,/workspace/runs/own_gripper_box_strong/model_1000.pt

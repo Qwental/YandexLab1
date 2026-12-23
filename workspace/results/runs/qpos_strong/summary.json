@@ -1,0 +1,92 @@
+{
+  "name": "qpos_strong",
+  "change": "reward_config.scales.robot_target_qpos: 0.3 → 30.0 (×100)",
+  "hypothesis": "Если увеличить вес robot_target_qpos в 100 раз, то mean_reward может быть высоким, но SR упадёт почти до 0: политика будет максимизировать вспомогательную награду вместо основной задачи.",
+  "expectation": "mean_reward высокий, SR → 0",
+  "env_name": "PandaPickCube",
+  "num_envs": 4096,
+  "max_iters": 1001,
+  "save_interval": 25,
+  "seed": 1,
+  "device": "cuda:0",
+  "reward_scales_effective": {
+    "allow_dotted_keys": 0.0,
+    "box_target": 8.0,
+    "convert_dict": 1.0,
+    "gripper_box": 4.0,
+    "is_locked": 0.0,
+    "is_type_safe": 1.0,
+    "no_floor_collision": 0.25,
+    "robot_target_qpos": 30.0
+  },
+  "reward_scales_override": {
+    "robot_target_qpos": 30.0
+  },
+  "learning_rate_override": null,
+  "learning_rate_effective": 0.001,
+  "episode_length": 150,
+  "elapsed_sec": 1950.0,
+  "elapsed_min": 32.5,
+  "checkpoint": "/workspace/runs/qpos_strong/model_1000.pt",
+  "trained_iters": 1000,
+  "train_mean_reward_final": 4536.75244140625,
+  "train_mean_reward_best": 4537.4150390625,
+  "tb_tag": "Train/mean_reward",
+  "inference_mean_reward": 106.9636865079403,
+  "success_rate": 0.0,
+  "inference": {
+    "episodes": 10,
+    "seed": 42,
+    "checkpoint": "/workspace/runs/qpos_strong/model_1000.pt",
+    "rewards": [
+      106.60287809371948,
+      106.2958032488823,
+      110.15325433015823,
+      109.62041819095612,
+      101.15184247493744,
+      108.06254714727402,
+      104.97230213880539,
+      108.63725471496582,
+      113.52460145950317,
+      100.61596328020096
+    ],
+    "mean_reward": 106.9636865079403,
+    "successes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "success_rate": 0.0,
+    "grasps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "final_errors": [
+      0.22826175137671656,
+      0.38690854452627343,
+      0.42474300580015784,
+      0.37331723683957657,
+      0.3968711759768037,
+      0.29833779476216765,
+      0.363255850697515,
+      0.43564459221837415,
+      0.38867218845831686,
+      0.3835562993328942
+    ]
+  }
+}

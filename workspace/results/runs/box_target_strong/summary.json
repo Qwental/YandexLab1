@@ -1,0 +1,92 @@
+{
+  "name": "box_target_strong",
+  "change": "reward_config.scales.box_target: 8.0 → 40.0 (×5)",
+  "hypothesis": "Если увеличить вес box_target в 5 раз, то mean_reward и SR вырастут: основной сигнал задачи станет сильнее вспомогательных.",
+  "expectation": "mean_reward ↑, SR ↑/на уровне baseline",
+  "env_name": "PandaPickCube",
+  "num_envs": 4096,
+  "max_iters": 1001,
+  "save_interval": 25,
+  "seed": 1,
+  "device": "cuda:0",
+  "reward_scales_effective": {
+    "allow_dotted_keys": 0.0,
+    "box_target": 40.0,
+    "convert_dict": 1.0,
+    "gripper_box": 4.0,
+    "is_locked": 0.0,
+    "is_type_safe": 1.0,
+    "no_floor_collision": 0.25,
+    "robot_target_qpos": 0.3
+  },
+  "reward_scales_override": {
+    "box_target": 40.0
+  },
+  "learning_rate_override": null,
+  "learning_rate_effective": 0.001,
+  "episode_length": 150,
+  "elapsed_sec": 2339.8,
+  "elapsed_min": 39.0,
+  "checkpoint": "/workspace/runs/box_target_strong/model_1000.pt",
+  "trained_iters": 1000,
+  "train_mean_reward_final": 4419.77685546875,
+  "train_mean_reward_best": 4722.61083984375,
+  "tb_tag": "Train/mean_reward",
+  "inference_mean_reward": 1505.3719300329685,
+  "success_rate": 1.0,
+  "inference": {
+    "episodes": 10,
+    "seed": 42,
+    "checkpoint": "/workspace/runs/box_target_strong/model_1000.pt",
+    "rewards": [
+      1489.5507640242577,
+      1552.1307602524757,
+      1501.7295897603035,
+      1308.0026669502258,
+      1575.9416850209236,
+      1617.0161791443825,
+      1482.8728583455086,
+      1419.6062269210815,
+      1538.333394229412,
+      1568.5351756811142
+    ],
+    "mean_reward": 1505.3719300329685,
+    "successes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "success_rate": 1.0,
+    "grasps": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "final_errors": [
+      0.006848810713164764,
+      0.00703784056335758,
+      0.008352051569523596,
+      0.044878393302520504,
+      0.006190816379281932,
+      0.007560844904560082,
+      0.011563256720837323,
+      0.018618218455034162,
+      0.008489119912309528,
+      0.011644641390934476
+    ]
+  }
+}

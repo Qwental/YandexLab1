@@ -1,0 +1,26 @@
+{
+  "name": "scale_num_envs_2048",
+  "change": "num_envs: 4096 → 2048 (масштаб обучения)",
+  "hypothesis": "Если уменьшить num_envs с 4096 до 2048 при 150 итерациях, то mean_reward и SR будут ниже baseline, потому что за итерацию собирается вдвое меньше данных.",
+  "expectation": "mean_reward ↓, SR ↓ или незначительно ниже baseline",
+  "env_name": "PandaPickCube",
+  "num_envs": 2048,
+  "max_iters": 1001,
+  "save_interval": 25,
+  "seed": 1,
+  "device": "cuda:0",
+  "reward_scales_effective": {
+    "allow_dotted_keys": 0.0,
+    "box_target": 8.0,
+    "convert_dict": 1.0,
+    "gripper_box": 4.0,
+    "is_locked": 0.0,
+    "is_type_safe": 1.0,
+    "no_floor_collision": 0.25,
+    "robot_target_qpos": 0.3
+  },
+  "reward_scales_override": {},
+  "learning_rate_override": null,
+  "learning_rate_effective": 0.001,
+  "episode_length": 150
+}

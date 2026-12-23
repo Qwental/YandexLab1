@@ -1,0 +1,28 @@
+{
+  "name": "qpos_strong",
+  "change": "reward_config.scales.robot_target_qpos: 0.3 → 30.0 (×100)",
+  "hypothesis": "Если увеличить вес robot_target_qpos в 100 раз, то mean_reward может быть высоким, но SR упадёт почти до 0: политика будет максимизировать вспомогательную награду вместо основной задачи.",
+  "expectation": "mean_reward высокий, SR → 0",
+  "env_name": "PandaPickCube",
+  "num_envs": 4096,
+  "max_iters": 1001,
+  "save_interval": 25,
+  "seed": 1,
+  "device": "cuda:0",
+  "reward_scales_effective": {
+    "allow_dotted_keys": 0.0,
+    "box_target": 8.0,
+    "convert_dict": 1.0,
+    "gripper_box": 4.0,
+    "is_locked": 0.0,
+    "is_type_safe": 1.0,
+    "no_floor_collision": 0.25,
+    "robot_target_qpos": 30.0
+  },
+  "reward_scales_override": {
+    "robot_target_qpos": 30.0
+  },
+  "learning_rate_override": null,
+  "learning_rate_effective": 0.001,
+  "episode_length": 150
+}

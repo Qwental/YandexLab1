@@ -1,0 +1,92 @@
+{
+  "name": "own_gripper_box_strong",
+  "change": "reward_config.scales.gripper_box: 4.0 → 40.0 (×10), свой эксперимент",
+  "hypothesis": "Если увеличить вес gripper_box в 10 раз, то mean_reward вырастет, а SR может снизиться относительно baseline: вспомогательная награда начнёт доминировать над основной задачей.",
+  "expectation": "mean_reward ↑, SR ↓ относительно baseline",
+  "env_name": "PandaPickCube",
+  "num_envs": 4096,
+  "max_iters": 1001,
+  "save_interval": 25,
+  "seed": 1,
+  "device": "cuda:0",
+  "reward_scales_effective": {
+    "allow_dotted_keys": 0.0,
+    "box_target": 8.0,
+    "convert_dict": 1.0,
+    "gripper_box": 40.0,
+    "is_locked": 0.0,
+    "is_type_safe": 1.0,
+    "no_floor_collision": 0.25,
+    "robot_target_qpos": 0.3
+  },
+  "reward_scales_override": {
+    "gripper_box": 40.0
+  },
+  "learning_rate_override": null,
+  "learning_rate_effective": 0.001,
+  "episode_length": 150,
+  "elapsed_sec": 2342.0,
+  "elapsed_min": 39.03,
+  "checkpoint": "/workspace/runs/own_gripper_box_strong/model_1000.pt",
+  "trained_iters": 1000,
+  "train_mean_reward_final": 5600.11328125,
+  "train_mean_reward_best": 5699.75,
+  "tb_tag": "Train/mean_reward",
+  "inference_mean_reward": 688.2455592751503,
+  "success_rate": 0.0,
+  "inference": {
+    "episodes": 10,
+    "seed": 42,
+    "checkpoint": "/workspace/runs/own_gripper_box_strong/model_1000.pt",
+    "rewards": [
+      826.9686149954796,
+      658.7463973760605,
+      651.0458360910416,
+      688.81802713871,
+      625.8450716733932,
+      741.8682464957237,
+      678.0497374534607,
+      655.6240253448486,
+      678.8058097362518,
+      676.6838264465332
+    ],
+    "mean_reward": 688.2455592751503,
+    "successes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "success_rate": 0.0,
+    "grasps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "final_errors": [
+      0.22826174585834486,
+      0.3855100616417214,
+      0.4247430018855591,
+      0.3733172379203862,
+      0.40803518877317185,
+      0.29723708630069745,
+      0.363255850697515,
+      0.43564459221837415,
+      0.38867219027005906,
+      0.38355630078603314
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "box_target_strong",
+  "change": "reward_config.scales.box_target: 8.0 → 40.0 (×5)",
+  "hypothesis": "Если увеличить вес box_target в 5 раз, то mean_reward и SR вырастут: основной сигнал задачи станет сильнее вспомогательных.",
+  "expectation": "mean_reward ↑, SR ↑/на уровне baseline",
+  "env_name": "PandaPickCube",
+  "num_envs": 4096,
+  "max_iters": 1001,
+  "save_interval": 25,
+  "seed": 1,
+  "device": "cuda:0",
+  "reward_scales_effective": {
+    "allow_dotted_keys": 0.0,
+    "box_target": 40.0,
+    "convert_dict": 1.0,
+    "gripper_box": 4.0,
+    "is_locked": 0.0,
+    "is_type_safe": 1.0,
+    "no_floor_collision": 0.25,
+    "robot_target_qpos": 0.3
+  },
+  "reward_scales_override": {
+    "box_target": 40.0
+  },
+  "learning_rate_override": null,
+  "learning_rate_effective": 0.001,
+  "episode_length": 150
+}

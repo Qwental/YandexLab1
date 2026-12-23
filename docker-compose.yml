@@ -1,0 +1,45 @@
+services:
+  panda:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: panda-pickcube-local:latest
+    container_name: panda-pickcube
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: all
+      MUJOCO_GL: egl
+      XLA_PYTHON_CLIENT_PREALLOCATE: "false"
+      JUPYTER_TOKEN: localgpu
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./workspace:/workspace
+    shm_size: "8gb"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      stack: 67108864
+    working_dir: /workspace
+    entrypoint: ["/usr/local/bin/entrypoint.sh"]
+    restart: unless-stopped
+
+  tensorboard:
+    image: panda-pickcube-local:latest
+    container_name: panda-tensorboard
+    command: ["tensorboard", "--logdir=/workspace/runs", "--bind_all", "--port=6006"]
+    ports:
+      - "6006:6006"
+    volumes:
+      - ./workspace:/workspace
+    restart: unless-stopped
+    depends_on:
+      - panda

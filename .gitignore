@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+.Trash-0/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Рабочие (промежуточные) артефакты обучения: полные прогоны с чекпоинтами
+# каждые 25 итераций (~1 ГБ) остаются локально.
+# Компактная копия результатов, включая финальные веса, лежит в workspace/results/.
+workspace/runs/
+workspace/.Trash-0/
